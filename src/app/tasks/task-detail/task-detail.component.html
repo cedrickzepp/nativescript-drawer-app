@@ -1,0 +1,9 @@
+<StackLayout class="task-detail" *ngIf="task">
+  <Label [text]="task.title" class="detail-title"></Label>
+  <Label [text]="task.description" class="detail-desc" textWrap="true"></Label>
+  <Label [text]="task.done ? 'Completada' : 'Pendiente'" class="detail-status"></Label>
+</StackLayout>
+
+<StackLayout *ngIf="!task" class="task-detail">
+  <Label text="Tarea no encontrada" class="detail-desc"></Label>
+</StackLayout>

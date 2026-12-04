@@ -1,0 +1,23 @@
+<GridLayout rows="auto, *" class="task-page">
+  <StackLayout row="0" class="task-header">
+    <Label text="Mis Tareas" class="task-title"></Label>
+    <Label [text]="platformMessage" class="platform-label"></Label>
+  </StackLayout>
+
+  <ScrollView row="1">
+    <StackLayout>
+      <GridLayout
+        *ngFor="let task of tasks"
+        columns="auto, *"
+        class="task-item"
+        (tap)="onTaskTap(task)"
+      >
+        <Label col="0" [text]="task.done ? '&#xf14a;' : '&#xf0c8;'" class="fas task-check"></Label>
+        <StackLayout col="1">
+          <Label [text]="task.title" class="task-item-title"></Label>
+          <Label [text]="task.description" class="task-item-desc" textWrap="true"></Label>
+        </StackLayout>
+      </GridLayout>
+    </StackLayout>
+  </ScrollView>
+</GridLayout>

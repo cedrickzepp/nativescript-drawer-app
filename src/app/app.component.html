@@ -48,6 +48,16 @@
           <Label col="1" text="Featured" class="p-r-10"></Label>
         </GridLayout>
 
+        <GridLayout
+          columns="auto, *"
+          class="nt-drawer__list-item"
+          [class.-selected]="isComponentSelected('/tasks')"
+          (tap)="onNavItemTap('/tasks')"
+        >
+          <Image col="0" src="res://ic_tasks" class="nt-icon drawer-icon"></Image>
+          <Label col="1" text="Tareas" class="p-r-10"></Label>
+        </GridLayout>
+
         <StackLayout class="hr"></StackLayout>
 
         <GridLayout
